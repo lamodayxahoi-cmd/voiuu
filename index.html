@@ -1,0 +1,842 @@
+<div class="background">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+
+<div id="app">
+
+  <!-- Welcome -->
+
+  <section id="welcome" class="screen active">
+
+    <div class="glass">
+
+      <div class="mini-title">
+        FOR SOMEONE SPECIAL
+      </div>
+
+      <h1>
+        Một Chút Về Em
+      </h1>
+
+      <p class="intro">
+        Nếu em đang đọc những dòng này...
+        thì cảm ơn em vì đã dành thời gian bấm vào đây.
+      </p>
+
+      <p class="intro">
+        Đây không phải một bài kiểm tra.
+      </p>
+
+      <p class="intro">
+        Anh chỉ muốn hiểu em thêm một chút thôi.
+      </p>
+
+      <button id="startBtn">
+        Bắt đầu hành trình
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- User -->
+
+  <section id="profile" class="screen">
+
+    <div class="glass">
+
+      <h2>
+        Trước khi bắt đầu...
+      </h2>
+
+      <p>
+        Anh muốn biết người đang đọc những dòng này là ai.
+      </p>
+
+      <label>
+        Tên của em
+      </label>
+
+      <input
+        type="text"
+        id="userName"
+        placeholder="Ví dụ: Mai"
+      >
+
+      <label>
+        Hôm nay em cảm thấy thế nào?
+      </label>
+
+      <div class="mood-grid">
+
+        <button class="mood">
+          😊 Rất vui
+        </button>
+
+        <button class="mood">
+          🙂 Khá ổn
+        </button>
+
+        <button class="mood">
+          😴 Hơi mệt
+        </button>
+
+        <button class="mood">
+          🤔 Khó nói
+        </button>
+
+      </div>
+
+      <button id="continueBtn">
+        Tiếp tục
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Questions -->
+
+  <section id="journey" class="screen">
+
+    <div class="glass">
+
+      <div class="top">
+
+        <div id="chapter">
+          Chương 1
+        </div>
+
+        <div id="counter">
+          1/8
+        </div>
+
+      </div>
+
+      <div class="progress">
+
+        <div id="progressBar"></div>
+
+      </div>
+
+      <div class="question-box">
+
+        <h2 id="questionTitle">
+        </h2>
+
+        <p id="questionText">
+        </p>
+
+      </div>
+
+      <textarea
+        id="answer"
+        placeholder="Viết câu trả lời của em ở đây..."
+      ></textarea>
+
+      <button id="nextQuestion">
+        Tiếp tục
+      </button>
+
+      <div class="companion">
+
+        <div class="companion-title">
+          Một lời nhắn nhỏ
+        </div>
+
+        <div id="companionText">
+          Anh đang lắng nghe đây.
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Final -->
+
+  <section id="finish" class="screen">
+
+    <div class="glass">
+
+      <h1>
+        Cảm ơn em ❤️
+      </h1>
+
+      <p id="finalGreeting">
+      </p>
+
+      <p>
+        Có thể những câu trả lời này
+        không kể hết về con người em.
+      </p>
+
+      <p>
+        Nhưng chúng giúp anh hiểu em thêm một chút.
+      </p>
+
+      <p>
+        Và anh rất trân trọng điều đó.
+      </p>
+
+      <button id="saveBtn">
+        Hoàn thành
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:
+"Segoe UI",
+sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#fff8f2,
+#fff1f7,
+#fdf6ff
+);
+
+overflow:hidden;
+
+min-height:100vh;
+
+color:#2b2b2b;
+
+}
+
+.background{
+
+position:fixed;
+
+width:100%;
+
+height:100%;
+
+z-index:-1;
+
+overflow:hidden;
+
+}
+
+.blob{
+
+position:absolute;
+
+border-radius:50%;
+
+filter:blur(80px);
+
+animation:
+float 12s infinite ease-in-out;
+
+opacity:.4;
+
+}
+
+.blob1{
+
+width:350px;
+height:350px;
+
+background:#ffd6e7;
+
+top:-100px;
+left:-80px;
+
+}
+
+.blob2{
+
+width:400px;
+height:400px;
+
+background:#ffe7b3;
+
+right:-120px;
+top:20%;
+
+}
+
+.blob3{
+
+width:300px;
+height:300px;
+
+background:#e4d4ff;
+
+bottom:-80px;
+left:30%;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-30px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+#app{
+
+width:100%;
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+}
+
+.screen{
+
+display:none;
+
+width:100%;
+
+max-width:850px;
+
+}
+
+.active{
+
+display:block;
+
+animation:
+fade .6s ease;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.glass{
+
+background:
+rgba(255,255,255,.55);
+
+backdrop-filter:
+blur(18px);
+
+padding:40px;
+
+border-radius:32px;
+
+border:
+1px solid rgba(255,255,255,.6);
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.08);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.glass::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+padding:1px;
+
+border-radius:32px;
+
+background:
+linear-gradient(
+90deg,
+#ffd5e8,
+#ffe8af,
+#e4d4ff,
+#ffd5e8
+);
+
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+
+-webkit-mask-composite:xor;
+
+pointer-events:none;
+
+animation:
+borderMove 6s linear infinite;
+
+}
+
+@keyframes borderMove{
+
+0%{
+filter:hue-rotate(0deg);
+}
+
+100%{
+filter:hue-rotate(360deg);
+}
+
+}
+
+.mini-title{
+
+letter-spacing:4px;
+
+font-size:12px;
+
+color:#b88c5a;
+
+margin-bottom:15px;
+
+}
+
+h1{
+
+font-size:48px;
+
+margin-bottom:15px;
+
+font-weight:700;
+
+}
+
+h2{
+
+margin-bottom:15px;
+
+}
+
+.intro{
+
+margin-bottom:12px;
+
+line-height:1.7;
+
+}
+
+button{
+
+padding:14px 24px;
+
+border:none;
+
+border-radius:14px;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+135deg,
+#ffb7cf,
+#ffd991
+);
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:
+translateY(-3px);
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.08);
+
+}
+
+input,
+textarea{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+outline:none;
+
+border-radius:14px;
+
+margin-top:10px;
+
+margin-bottom:20px;
+
+background:
+rgba(255,255,255,.7);
+
+}
+
+.mood-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:10px;
+
+margin:20px 0;
+
+}
+
+.mood{
+
+background:white;
+
+}
+
+.top{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-bottom:15px;
+
+}
+
+.progress{
+
+height:10px;
+
+background:
+rgba(0,0,0,.08);
+
+border-radius:999px;
+
+overflow:hidden;
+
+margin-bottom:25px;
+
+}
+
+#progressBar{
+
+width:0%;
+
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+#ffb6d5,
+#ffd98f
+);
+
+transition:.5s;
+
+}
+
+.question-box{
+
+margin-bottom:20px;
+
+}
+
+#questionTitle{
+
+font-size:28px;
+
+margin-bottom:10px;
+
+}
+
+#questionText{
+
+line-height:1.8;
+
+font-size:18px;
+
+}
+
+.companion{
+
+margin-top:20px;
+
+padding:18px;
+
+background:
+rgba(255,255,255,.5);
+
+border-radius:16px;
+
+}
+
+.companion-title{
+
+font-weight:700;
+
+margin-bottom:8px;
+
+color:#b88c5a;
+
+}
+
+#finish p{
+
+line-height:1.8;
+
+margin-bottom:10px;
+
+}
+const screens = document.querySelectorAll(".screen");
+
+const questions = [
+
+{
+title:"Một ngày hoàn hảo",
+text:"Một ngày hoàn hảo của em sẽ như thế nào?"
+},
+
+{
+title:"Một nơi muốn đến",
+text:"Nếu được đi bất cứ đâu trên thế giới ngay bây giờ, em sẽ chọn nơi nào?"
+},
+
+{
+title:"Điều muốn thử",
+text:"Có điều gì em luôn muốn thử nhưng chưa có cơ hội không?"
+},
+
+{
+title:"Những lúc mệt mỏi",
+text:"Khi cảm thấy mệt, điều gì giúp em thấy dễ chịu hơn?"
+},
+
+{
+title:"Niềm vui nhỏ",
+text:"Một điều nhỏ bé khiến em vui bất ngờ là gì?"
+},
+
+{
+title:"Ba từ",
+text:"Nếu mô tả bản thân bằng ba từ, em sẽ chọn gì?"
+},
+
+{
+title:"Điều trân trọng",
+text:"Điều em trân trọng nhất ở một người khác là gì?"
+},
+
+{
+title:"Điều mong chờ",
+text:"Hiện tại em đang mong chờ điều gì nhất?"
+}
+
+];
+
+const comments = [
+
+"Anh thấy câu trả lời này khá thú vị đó.",
+
+"Có vẻ điều này thật sự quan trọng với em.",
+
+"Anh nghĩ nhiều người sẽ không trả lời như vậy đâu.",
+
+"Nghe rất giống em đó.",
+
+"Anh thích cách em nhìn nhận điều này.",
+
+"Thật lòng mà nói, anh tò mò hơn rồi đó."
+];
+
+let current = 0;
+let answers = [];
+let userName = "";
+
+function show(id){
+
+screens.forEach(
+s=>s.classList.remove("active")
+);
+
+document
+.getElementById(id)
+.classList.add("active");
+
+}
+
+document
+.getElementById("startBtn")
+.onclick=()=>{
+
+show("profile");
+
+};
+
+document
+.getElementById("continueBtn")
+.onclick=()=>{
+
+userName =
+document
+.getElementById("userName")
+.value;
+
+if(!userName){
+
+alert("Nhập tên trước nha ❤️");
+
+return;
+
+}
+
+show("journey");
+
+loadQuestion();
+
+};
+
+function loadQuestion(){
+
+const q = questions[current];
+
+document
+.getElementById("chapter")
+.innerText=
+`Chương ${current+1}`;
+
+document
+.getElementById("counter")
+.innerText=
+`${current+1}/${questions.length}`;
+
+document
+.getElementById("questionTitle")
+.innerText=q.title;
+
+document
+.getElementById("questionText")
+.innerText=q.text;
+
+document
+.getElementById("progressBar")
+.style.width=
+((current)/questions.length)*100+"%";
+
+}
+
+document
+.getElementById("nextQuestion")
+.onclick=()=>{
+
+const value =
+document
+.getElementById("answer")
+.value;
+
+if(!value){
+
+alert("Viết câu trả lời trước nha ❤️");
+
+return;
+
+}
+
+answers.push(value);
+
+document
+.getElementById("companionText")
+.innerText=
+comments[
+Math.floor(
+Math.random()*comments.length
+)
+];
+
+document
+.getElementById("answer")
+.value="";
+
+current++;
+
+if(current>=questions.length){
+
+finish();
+
+return;
+
+}
+
+loadQuestion();
+
+};
+
+function finish(){
+
+show("finish");
+
+document
+.getElementById("finalGreeting")
+.innerHTML=
+
+`
+Cảm ơn <b>${userName}</b>.
+
+Anh rất vui vì em đã dành thời gian hoàn thành hành trình nhỏ này.
+`;
+
+localStorage.setItem(
+"specialAnswers",
+JSON.stringify({
+name:userName,
+answers:answers,
+date:new Date()
+})
+);
+
+}
+
+document
+.getElementById("saveBtn")
+.onclick=()=>{
+
+alert(
+"Câu trả lời đã được lưu trên trình duyệt ❤️"
+);
+
+};
